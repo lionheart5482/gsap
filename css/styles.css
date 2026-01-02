@@ -9,18 +9,18 @@
 }
 
 .content2 {
-  height: 30vh;
+  height: 100vh;
   background: rgb(255, 217, 0);
   width: 100%;
 }
 .content2 .logo {
   background-color: rgb(101, 0, 110);
   color: #fff;
-  padding: 10px 100px;
   width: 100%;
 }
 .content2 .logo .logo_text {
   color: #fff;
+  padding: 10px 100px;
   font-weight: 800;
 }
 .content2 .desc {
