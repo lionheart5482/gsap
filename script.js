@@ -4,20 +4,18 @@ function select(elementName) {
 }
 gsap.registerPlugin(SplitText);
 gsap.registerPlugin(ScrollTrigger);
-const animation = gsap.timeline();
-const desc = new SplitText(".desc", { type: "chars, words" });
-animation
-  .from(".logo", { width: 0, duration: 2, ease: "power1.in" })
-  .from(desc.words, { yPercent: -50, stagger: 0.05, duration: 0.4 });
-ScrollTrigger.create({
-  trigger: ".content2",
-  start: "top 0",
-  end: "+=200px",
-  markers: true,
-  animation,
-  pin: true,
-  scrub: true,
-  pinSpacing:false,
-});
+gsap.defaults({ease:"none", duration:1})
 
-GSDevTools.create({ animation: animation });
+
+let tl = gsap.timeline({scrollTrigger:{
+	trigger:".demoWrapper",
+	start:"top 25%",
+	end:"+=100",
+	toggleActions:"restart none none reverse",
+	markers:true
+}})
+
+.from(".background", {y:50})
+.from(".middleground", {y:150}, 0)
+.from(".foreground", {y:250}, 0)
+.from(".text", {y:500}, 0)
